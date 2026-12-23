@@ -87,6 +87,9 @@ img{display:block;max-width:100%}h1,h2,h3{font-size:inherit;font-weight:500;colo
 .js .intro:not(.tot) :is(.m,.dis){color:color-mix(in srgb,var(--text) 24%,var(--fons))}
 .js .intro:not(.tot) :is(.viu,.llum){color:var(--text)}
 .m,.dis{transition:color .45s ease-out}
+.accions{position:relative}.firma{position:absolute;right:0;bottom:0;color:var(--text);pointer-events:none}.firma svg{display:block;height:92px;width:auto;overflow:visible;fill:currentColor}.tinta{stroke:currentColor;stroke-width:9;stroke-linejoin:round}
+.firma mask path{fill:none;stroke:#fff;stroke-width:48;stroke-linecap:round;stroke-linejoin:round}.js .firma:not(.tot,.escriu) .tinta{opacity:0}
+.escriu mask path{stroke-dasharray:1 2;animation:signa var(--d) cubic-bezier(.45,.05,.4,1) var(--e) both}@keyframes signa{from{stroke-dashoffset:1.06}to{stroke-dashoffset:0}}
 .intro .enllac{text-underline-offset:5px;text-decoration-thickness:1.5px}
 .js .intro:not(.tot) .enllac:not(:has(.viu)){text-decoration-color:transparent}
 
@@ -223,7 +226,7 @@ body:has(.projecte){padding-top:52px}@media(max-width:1200px){body:has(.projecte
   .tanca:hover{color:var(--text);background:color-mix(in srgb,var(--text) 6%,var(--sup))}.dalt:hover,.lloc button:hover{color:var(--text)}
 }
 @media(max-width:640px){
-  body:not(:has(.projecte)){padding-top:40px}.intro{font-size:21px;margin-top:36px}.controls{gap:6px}.sec,.projectes,.peu{margin-top:72px}
+  .firma{bottom:calc(100% + 10px)}body:not(:has(.projecte)){padding-top:40px}.intro{font-size:21px;margin-top:36px}.controls{gap:6px}.sec,.projectes,.peu{margin-top:72px}
   .fin{width:86%;border-radius:7px}.tira>li{width:min(310px,82vw)}
   .tanca{top:12px;right:12px}.portada{padding-inline:8px}.portada .marc{border-radius:18px}.portada .fin{border-radius:7px}.mes{margin-top:72px}.mes ul{gap:28px}
   .cos{margin-top:28px}.cap-p{display:flex;flex-direction:column;align-items:flex-start;gap:8px}.cap-p h1{font-size:26px}.cap-p p{font-size:17px}.cap-p .boto{order:3;margin-top:6px}.cos section p,.punts{font-size:16px}.cos h2{font-size:18px}.dades{gap:14px 40px}.dades dd{font-size:16px}.emprades li{font-size:16px}

@@ -110,6 +110,19 @@
     const pas = () => { if (i >= bo.length) { clearInterval(n); t.textContent = bo; delete el.dataset.r; return } t.textContent = [...bo].map((c, k) => (k < i ? c : LL[Math.random() * LL.length | 0])).join(""); i += .5 }
     pas(); n = setInterval(pas, 34)
   }
+  // La firma s'escriu sola en entrar, traç a traç, un cop ja hi ha el nom i el botó
+  const firma = document.querySelector("[data-firma]")
+  if (firma) {
+    if (quiet || calma.matches || !("IntersectionObserver" in window)) firma.classList.add("tot")
+    else { const mira = new IntersectionObserver(([x]) => {
+      if (!x.isIntersecting) return
+      mira.disconnect(); const T = $("mask path", firma), D = [1050, 330, 330, 480, 130]; let e = 700
+      T.forEach((p, i) => { p.style.cssText = `--d:${D[i]}ms;--e:${e}ms`; e += D[i] + (i ? 50 : 90) })
+      firma.querySelector(".tinta").setAttribute("mask", "url(#ploma)"); firma.classList.add("escriu")
+      T.at(-1).addEventListener("animationend", () => { firma.classList.replace("escriu", "tot"); firma.querySelector(".tinta").removeAttribute("mask") }, { once: true })
+    }, { threshold: .7 })
+    mira.observe(firma) }
+  }
   if (intro) {
     const trossos = $(".m,.dis,.gin", intro), primers = $(".m,.dis,.gin", intro.firstElementChild).length
     if (quiet || calma.matches) { intro.classList.add("tot"); trossos.forEach((el) => el.classList.add("ences")) }
