@@ -53,7 +53,7 @@
   const posaTema = (t, desa) => {
     arrel.dataset.tema = t
     botons.forEach((b) => { const s = b.dataset.tema === t; b.setAttribute("aria-checked", s); b.tabIndex = s ? 0 : -1 })
-    document.querySelector("meta[name=theme-color]").content = t === "fosc" ? "#0f0f0f" : "#fafafa"
+    document.querySelector("meta[name=theme-color]").content = t === "fosc" ? "#121113" : "#fcfaf4"
     if (desa) try { localStorage.setItem("tema", t) } catch {}
   }
   posaTema(arrel.dataset.tema)
