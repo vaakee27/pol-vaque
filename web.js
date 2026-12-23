@@ -260,9 +260,6 @@
     tira.addEventListener("scroll", () => { pintaTitols(); if (desti === null) estat() }, { passive: true }); addEventListener("resize", () => { estat(); pintaTitols() }); estat(); pintaTitols()
   }
 
-  // Preguntes
-  $(".preg button").forEach((b) => b.addEventListener("click", () => { const o = b.closest(".preg").classList.toggle("obert"); b.setAttribute("aria-expanded", o); so(o ? "obre" : "tanca") }))
-
   // Peu: hora de Vic i targeta amb l'horari. Quan canvia el minut, només es mouen les xifres que canvien
   $("[data-horari]").forEach((d) => {
     const H = JSON.parse(d.dataset.horari), en = H.lang === "en", zona = { timeZone: "Europe/Madrid" }, hores = $("[data-hora]", d), graf = d.querySelector(".h-ara"), DIA = 864e5
