@@ -125,30 +125,32 @@
       reserva(); document.fonts?.ready.then(reserva); let w = innerWidth; addEventListener("resize", () => { if (w !== innerWidth) { w = innerWidth; reserva() } })
       let fets = 0, meta = 0, raf = 0, espera = 0
       const encen = (el) => el.classList.add("viu", "ences")
-      // La paraula s'encén normal i, quan li toca, es transforma: d'una en una, i només quan el text ja va una mica més enllà
-      const cua = []; let torn = 0, rellotge = 0
+      // La paraula s'encén normal i tot seguit es transforma. El text i les paraules van en una sola fila: el text s'espera un moment a cadascuna i així mai no li passa al davant
       const transforma = (el) => {
         const parts = el.matches(".d-codi") ? [el.querySelector(".t")] : $(".canvi", el), ample = (x) => parseFloat(getComputedStyle(x).width), a = parts.map(ample)
-        parts.forEach((x, i) => x.style.setProperty("--d", i * 180 + "ms")); encen(el)
-        parts.map(ample).forEach((z, i) => { const m = parts[i].animate([{ width: a[i] + "px" }, { width: z + "px" }], { duration: 480, delay: i * 180, easing: "cubic-bezier(.23,1,.32,1)", fill: "backwards" }); amples.add(m); m.onfinish = m.oncancel = () => amples.delete(m) })
+        parts.forEach((x, i) => x.style.setProperty("--d", i * 90 + "ms")); encen(el)
+        parts.map(ample).forEach((z, i) => { const m = parts[i].animate([{ width: a[i] + "px" }, { width: z + "px" }], { duration: 380, delay: i * 90, easing: "cubic-bezier(.23,1,.32,1)", fill: "backwards" }); amples.add(m); m.onfinish = m.oncancel = () => amples.delete(m) })
         if (el.matches(".d-codi")) barreja(el)
       }
-      const seguent = () => {
-        rellotge = 0; if (!cua.length) return
-        const falta = torn - performance.now(); if (falta > 0) { rellotge = setTimeout(seguent, falta); return }
-        if (cua[0][1] + 4 > meta && meta < trossos.length) return
-        const [el] = cua.shift(); transforma(el); torn = performance.now() + (el.matches(".gin") ? 420 : 620); seguent()
-      }
+      let pausa = 16
       const pas = (t) => {
-        if (t - espera > 26) { espera = t; const n = Math.max(1, Math.ceil((meta - fets) * .06)); for (let i = 0; i < n && fets < meta; i++) { const el = trossos[fets++]; if (el.matches(".m")) encen(el); else { el.classList.add("llum"); cua.push([el, fets]); torn = Math.max(torn, performance.now() + 320) } } }
-        raf = fets < meta ? requestAnimationFrame(pas) : 0; if (!rellotge) seguent()
+        if (t - espera > pausa) {
+          espera = t; pausa = 16
+          for (let n = Math.max(1, Math.ceil((meta - fets) * .1)); n > 0 && fets < meta; n--) {
+            const el = trossos[fets++]; if (el.matches(".m")) { encen(el); continue }
+            el.classList.add("llum"); setTimeout(transforma, 60, el); pausa = meta - fets > 25 ? 60 : 90; break
+          }
+        }
+        raf = fets < meta ? requestAnimationFrame(pas) : 0
       }
+      // en baixar, una paraula animada compta com quatre de normals: té el seu tros de recorregut
+      const pesos = trossos.slice(primers).map((el) => el.matches(".m") ? 1 : 4), total = pesos.reduce((a, b) => a + b, 0)
+      const fins = (p) => { let q = p * total, i = 0; while (i < pesos.length && q >= pesos[i] - .01) q -= pesos[i++]; return primers + i }
       const mira = () => {
         const fi = Math.max(400, intro.getBoundingClientRect().bottom + scrollY - innerHeight * .62)
         const p = Math.min(1, scrollY / fi)
-        meta = Math.max(meta, primers + Math.round(p * (trossos.length - primers)))
+        meta = Math.max(meta, fins(p))
         if (!raf && fets < meta) raf = requestAnimationFrame(pas)
-        if (!rellotge) seguent()
         if (p === 1) removeEventListener("scroll", mira)
       }
       setTimeout(() => { mira(); addEventListener("scroll", mira, { passive: true }) }, 650)
