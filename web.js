@@ -214,6 +214,8 @@
     const fletxes = $("[data-mou]"), max = () => tira.scrollWidth - tira.clientWidth
     const parades = () => { const v = parseFloat(getComputedStyle(tira).paddingLeft); return [...tira.children].map((c) => Math.min(max(), Math.max(0, c.offsetLeft - tira.offsetLeft - v))) }
     let anim = 0, desti = null, vel = 0
+    // Només es llegeix el títol del projecte que hi ha al davant: els del costat s'esvaeixen en marxar, i així no en queda cap de tallat
+    const titols = $(".peu-t", tira), pintaTitols = () => { const x = tira.scrollLeft, p = parades(), w = tira.firstElementChild.offsetWidth * .4; titols.forEach((el, i) => el.style.setProperty("--t", Math.max(0, 1 - Math.abs(x - p[i]) / w).toFixed(3))) }
     const estat = (x = tira.scrollLeft) => { fletxes[0].disabled = x < 4; fletxes[1].disabled = x > max() - 4 }
     const mou = (pas) => { cancelAnimationFrame(anim); let u = performance.now(); const f = (t) => { const dt = Math.min(.04, Math.max(0, t - u) / 1000); u = t; if (pas(dt)) anim = requestAnimationFrame(f); else { desti = null; vel = 0; estat() } }; anim = requestAnimationFrame(f) }
     // Fletxes: molla sense rebot. Si es torna a clicar a mig camí, segueix amb la velocitat que duia
@@ -249,7 +251,7 @@
     tira.addEventListener("pointerup", deixa); tira.addEventListener("pointercancel", deixa); tira.addEventListener("lostpointercapture", deixa)
     tira.addEventListener("click", (e) => { if (arrossegat) { arrossegat = false; e.preventDefault(); e.stopPropagation() } }, true) // arrossegar no obre el projecte
     tira.addEventListener("wheel", atura, { passive: true }); tira.addEventListener("touchstart", atura, { passive: true })
-    tira.addEventListener("scroll", () => desti === null && estat(), { passive: true }); addEventListener("resize", () => estat()); estat()
+    tira.addEventListener("scroll", () => { pintaTitols(); if (desti === null) estat() }, { passive: true }); addEventListener("resize", () => { estat(); pintaTitols() }); estat(); pintaTitols()
   }
 
   // Preguntes
