@@ -263,11 +263,28 @@
   // Preguntes
   $(".preg button").forEach((b) => b.addEventListener("click", () => { const o = b.closest(".preg").classList.toggle("obert"); b.setAttribute("aria-expanded", o); so(o ? "obre" : "tanca") }))
 
-  // Hora local
-  $("[data-hora]").forEach((el) => {
-    const f = new Intl.DateTimeFormat("ca", { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: "Europe/Madrid" })
-    const pinta = () => { const [h, m] = f.format(new Date()).split(":"); if (el.dataset.v !== h + m) { el.dataset.v = h + m; el.dateTime = h + ":" + m; el.innerHTML = `${h}<i>:</i>${m}` } }
-    pinta(); setInterval(pinta, 5000)
+  // Peu: hora de Vic i targeta amb l'horari. Quan canvia el minut, només es mouen les xifres que canvien
+  $("[data-horari]").forEach((d) => {
+    const H = JSON.parse(d.dataset.horari), en = H.lang === "en", zona = { timeZone: "Europe/Madrid" }, hores = $("[data-hora]", d), graf = d.querySelector(".h-ara"), DIA = 864e5
+    const parts = (x) => Object.fromEntries(new Intl.DateTimeFormat("en-CA", { ...zona, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(x).map((p) => [p.type, p.value]))
+    const hora = (h, m) => en ? `${h % 12 || 12}${m === undefined ? "" : ":" + m} ${h < 12 ? "AM" : "PM"}` : m === undefined ? H.hora.replace("{n}", h) : `${String(h).padStart(2, "0")}:${m}`
+    const obert = (x) => { const p = parts(x), n = new Date(`${p.year}-${p.month}-${p.day}T12:00Z`).getUTCDay() || 7; return H.dies.includes(n) && !H.festius.includes(p.month + "-" + p.day) }
+    const escriu = (el, text) => { const vell = [...el.children].map((x) => x.textContent), nou = vell.length === text.length; if (vell.join("") !== text) el.replaceChildren(...[...text].map((c, i) => { const s = document.createElement("span"); s.textContent = c; if (nou && vell[i] !== c) s.className = "nou"; return s })) }
+    $(".h-marca", d).forEach((m) => { const h = +m.dataset.h; m.textContent = en ? (h % 12 || 12) + (h < 12 ? "a" : "p") : h + " h" })
+    const pinta = () => {
+      const ara = new Date(), p = parts(ara), h = +p.hour, x = h + p.minute / 60, avui = obert(ara), dins = avui && x >= H.de && x < H.a
+      hores.forEach((el) => { escriu(el, hora(h, p.minute)); el.dateTime = p.hour + ":" + p.minute })
+      graf.style.setProperty("--ara", x / .24 + "%"); $(".h-marca", d).forEach((m) => m.classList.toggle("amaga", Math.abs(m.dataset.h - x) < 3.2))
+      d.querySelector("[data-dia]").textContent = new Intl.DateTimeFormat(H.lang, { ...zona, weekday: "short", day: "numeric", month: "short" }).format(ara)
+      let q = ""; if (!dins && !(avui && x < H.de)) { let n = 1; while (n < 15 && !obert(new Date(+ara + n * DIA))) n++; q = (n === 1 ? H.dema : (H.dia || "") + new Intl.DateTimeFormat(H.lang, { ...zona, weekday: "long" }).format(new Date(+ara + n * DIA))) + " " }
+      d.querySelector("[data-estat]").textContent = dins ? H.on.replace("{h}", hora(H.a)) : H.off.replace("{q}", q).replace("{h}", hora(H.de))
+      d.classList.toggle("tancat", !dins); d.classList.toggle("festa", !avui)
+    }
+    pinta(); setInterval(pinta, 1000)
+    const b = d.querySelector("button"), obre = (o) => { d.classList.toggle("obert", o); b.setAttribute("aria-expanded", o) }
+    d.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && obre(true)); d.addEventListener("pointerleave", (e) => e.pointerType === "mouse" && obre(false))
+    b.addEventListener("click", (e) => obre(e.detail && matchMedia("(hover:hover)").matches ? true : !d.classList.contains("obert")))
+    addEventListener("keydown", (e) => e.key === "Escape" && obre(false)); addEventListener("pointerdown", (e) => !d.contains(e.target) && obre(false)); d.addEventListener("focusout", (e) => !d.contains(e.relatedTarget) && !d.matches(":hover") && obre(false))
   })
   $("[data-dalt]").forEach((b) => b.addEventListener("click", () => scrollTo({ top: 0, behavior: calma.matches ? "instant" : "smooth" })))
 })()
