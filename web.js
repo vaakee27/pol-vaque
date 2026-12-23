@@ -198,12 +198,12 @@
     addEventListener("resize", () => { const m = arrel.clientWidth + "/" + devicePixelRatio; if (m !== mida) { mida = m; cintes.forEach(munta); cintes.forEach(pinta) } if (!calma.matches) mira() })
   }
 
-  // Finestres amb vídeo: només es mouen quan es veuen. Amb moviment reduït, es queda la imatge
+  // Finestres amb vídeo: el projecte es carrega un cop quan es veu i s'hi queda; si surt del tot de la pantalla, hi torna des del principi. Amb moviment reduït, es queda la imatge
   const videos = document.querySelectorAll("[data-video]")
   if (videos.length && "IntersectionObserver" in window) {
-    const veu = new Set(), posa = (v) => { if (veu.has(v) && !calma.matches) v.play().catch((e) => { if (e.name !== "AbortError") v.poster = v.dataset.video }); else v.pause() }
+    const veu = new Set(), posa = (v) => { if (v.ended) return; if (veu.has(v) && !calma.matches) v.play().catch((e) => { if (e.name !== "AbortError") v.poster = v.dataset.video }); else v.pause() }
     videos.forEach((v) => { v.dataset.video = v.poster; if (!calma.matches) v.removeAttribute("poster") }) // comença des de la finestra buida, sense parpelleig
-    const miraV = new IntersectionObserver((l) => l.forEach((x) => { x.isIntersecting ? veu.add(x.target) : veu.delete(x.target); posa(x.target) }), { threshold: .3 })
+    const miraV = new IntersectionObserver((l) => l.forEach((x) => { const v = x.target; x.intersectionRatio >= .3 ? veu.add(v) : veu.delete(v); if (!x.isIntersecting && v.currentTime) { v.pause(); v.currentTime = 0 } posa(v) }), { threshold: [0, .3] })
     const aprop = new IntersectionObserver((l) => l.forEach((x) => { if (x.isIntersecting && !calma.matches) { x.target.preload = "auto"; aprop.unobserve(x.target) } }), { rootMargin: "600px" })
     videos.forEach((v) => aprop.observe(v)); videos.forEach((v) => miraV.observe(v)); calma.addEventListener("change", () => videos.forEach((v) => { if (calma.matches) { v.poster = v.dataset.video; v.load() } posa(v) }))
   }
