@@ -39,7 +39,6 @@ img{display:block;max-width:100%}h1,h2,h3{font-size:inherit;font-weight:500;colo
 :focus-visible{outline:2px solid var(--text);outline-offset:3px;border-radius:6px}
 .salta{position:absolute;left:20px;top:-60px;background:var(--boto);color:var(--boto-t);padding:8px 14px;border-radius:99px;z-index:9}.salta:focus{top:12px}
 .col{max-width:760px;margin-inline:auto;padding-inline:20px}
-.ample{max-width:1200px;margin-inline:auto;padding-inline:20px}
 .sec{margin-top:88px}.petit{font-size:15px;line-height:1.4;font-weight:500;color:var(--suau)}
 
 /* Entrada: de borrós a nítid, un bloc rere l'altre */
@@ -158,7 +157,7 @@ img{display:block;max-width:100%}h1,h2,h3{font-size:inherit;font-weight:500;colo
 .fletxes{display:flex;gap:6px}.fletxes button{position:relative;width:28px;height:28px;border-radius:99px;background:var(--sup);display:grid;place-items:center;color:var(--text);transition:opacity .25s}
 .fletxes button:disabled{opacity:.35;cursor:default}.fletxes .i{width:14px;height:14px}
 .tira{--vora:max(20px,calc(50% - 360px));display:flex;gap:12px;margin-top:14px;padding-inline:var(--vora);overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
-.tira{cursor:grab}.tira.agafada,.tira.agafada *{cursor:grabbing!important;-webkit-user-select:none;user-select:none}.tira img{-webkit-user-drag:none}.tira::-webkit-scrollbar{display:none}.tira>li{flex:none;width:100%}.tira>li:last-child{width:300px}
+.tira{cursor:grab}.tira.agafada,.tira.agafada *{cursor:grabbing!important;-webkit-user-select:none;user-select:none}.tira img{-webkit-user-drag:none}.tira::-webkit-scrollbar{display:none}.tira>li{flex:none;width:100%}
 .targeta{display:block;border-radius:16px}.marc{display:block;overflow:hidden;border-radius:16px;aspect-ratio:4/3;background:var(--sup);isolation:isolate}
 /* el mateix llenç gris per a tots els projectes i, al mig, la finestra */
 .marc:has(.fin){display:grid;place-items:center}
@@ -166,8 +165,7 @@ img{display:block;max-width:100%}h1,h2,h3{font-size:inherit;font-weight:500;colo
 .fin video{background:#fff}.fin :is(img,video){display:block;width:100%;height:100%;object-fit:cover}.fin video{width:calc(100% + 2px);max-width:none;height:calc(100% + 2px);margin:-1px}
 .peu-t{display:flex;justify-content:space-between;gap:16px;margin-top:10px;color:var(--text);font-weight:500}.peu-t span:last-child:not(.tall){flex:none;font-weight:400;font-size:13px;color:var(--suau)}
 .tira .peu-t{opacity:var(--t,1)}.targeta:focus-visible .peu-t{opacity:1}
-.tall{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tots .marc{aspect-ratio:auto;height:calc(min(720px,100vw - 40px)*.75);padding:22px;display:flex;flex-direction:column;justify-content:space-between}.tots .marc>span{display:grid;color:var(--suau)}.tots b{font-weight:500;color:var(--text)}
-.tots .i{color:var(--text);width:18px;height:18px;transition:translate .35s var(--surt)}
+.tall{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 /* Files d'experiència, formació i què faig: títol gran i el text a sota de la que mires. Sense icones */
 .files{margin-top:12px;margin-bottom:-9px}.fila button{display:flex;align-items:center;gap:14px;width:100%;padding:9px 0;text-align:left}
@@ -193,12 +191,11 @@ img{display:block;max-width:100%}h1,h2,h3{font-size:inherit;font-weight:500;colo
 .h-ara{position:absolute;top:9px;bottom:10px;left:clamp(24px,var(--ara,50%),100% - 24px)}.h-ara::before{content:"";position:absolute;left:-.75px;top:10px;bottom:0;width:1.5px;background:var(--text)}.h-ara time{position:absolute;translate:-50% 0;padding:3px 8px;border-radius:8px;background:var(--boto);color:var(--boto-t);font-weight:600;white-space:nowrap;line-height:1.35}
 .dalt{display:inline-flex;align-items:center;gap:6px;transition:color .2s;padding:10px 0;margin:-10px 0}.dalt .i,.enrere .i{width:13px;height:13px;transition:translate .35s var(--surt)}
 
-/* Llista i pàgina de projecte */
-.enrere{display:inline-flex;align-items:center;gap:7px;color:var(--suau);transition:color .2s}
+/* Pàgina de projecte */
+.enrere{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 13px 0 10px;border-radius:10px;background:var(--sup);color:var(--text);font-size:14px;font-weight:500;line-height:1;transition:background .2s}
 .gran{font-size:28px;line-height:1.2;letter-spacing:-.03em;margin-top:44px;text-wrap:balance}.entrada{margin-top:14px;max-width:620px}
-.graella{display:grid;grid-template-columns:1fr 1fr;gap:32px 16px;margin-top:14px}.graella .peu-t{align-items:baseline}.graella h3{min-width:0}.client{margin-top:44px}.client+.gran{margin-top:4px}.graella p{color:var(--suau)}
-.sec+.sec.ample{margin-top:64px}header+.sec.ample{margin-top:56px}
-.portada{max-width:1000px;margin:48px auto 0;padding-inline:20px}.portada .fin{border-radius:14px}
+.client{margin-top:44px}.client+.gran{margin-top:4px}
+.portada{max-width:760px;margin:48px auto 0;padding-inline:20px}
 .cos{margin-top:48px}.dades{display:grid;gap:18px}.dades dt{font-size:13px;color:var(--suau);line-height:1.4}.dades dd{color:var(--text);font-weight:500}
 .cos section{margin-top:36px}.cos section p{margin-top:12px;max-width:620px}.cos>p{margin-top:36px}
 .salts{display:grid;gap:10px;margin-top:52px}.seguent{display:grid;gap:2px;padding:20px 22px;border-radius:16px;background:var(--sup);transition:opacity .25s}.seguent span{font-size:13px;color:var(--suau)}.seguent b{font-weight:500;color:var(--text)}
@@ -209,17 +206,17 @@ img{display:block;max-width:100%}h1,h2,h3{font-size:inherit;font-weight:500;colo
   .xarxes a:hover .bafarada{opacity:1;transform:translateX(-50%);transition-delay:.05s}
   .enllac:hover{text-decoration-color:var(--text)}
   .so:hover{color:var(--text)}.app:hover{translate:0 -.2em;rotate:-5deg}
-  .targeta:hover .fin{transform:scale(1.015)}.tots:hover .i,.dalt[href]:hover .i{translate:4px 0}.dalt[data-dalt]:hover .i{translate:0 -3px}.enrere:hover .i{translate:-4px 0}
+  .targeta:hover .fin{transform:scale(1.015)}.dalt[data-dalt]:hover .i{translate:0 -3px}.enrere:hover .i{translate:-2px 0}
   .apaga:has(>li:hover)>li:not(:hover){opacity:.4}.boirina:has(>li:hover)>li:not(:hover){filter:blur(2px)}
   .files:has(>.fila:hover)>.fila:not(:hover){opacity:.4}
   .eina:hover .tessela{scale:1.08}
   .eina:hover{background:var(--sup)}
-  .dalt:hover,.enrere:hover,.lloc button:hover{color:var(--text)}.seguent:hover{opacity:.85}
+  .enrere:hover{background:color-mix(in srgb,var(--text) 6%,var(--sup))}.dalt:hover,.lloc button:hover{color:var(--text)}.seguent:hover{opacity:.85}
 }
 @media(max-width:640px){
   body{padding-top:40px}.intro{font-size:21px;margin-top:36px}.controls{gap:6px}.sec,.projectes,.peu{margin-top:72px}
-  .fin{width:86%;border-radius:7px}.tira>li{width:min(310px,82vw)}.tira>li:last-child{width:220px}.tots .marc{height:calc(min(310px,82vw)*.75)}
-  .graella{grid-template-columns:1fr}.gran,.client{margin-top:36px}.client+.gran{margin-top:4px}
+  .fin{width:86%;border-radius:7px}.tira>li{width:min(310px,82vw)}
+  .gran,.client{margin-top:36px}.client+.gran{margin-top:4px}
   .eines{display:block}.peu{font-size:14px;gap:14px}.ti{font-size:19px}.fila .quan{font-size:13px}.tessela{width:32px;height:32px}.fila p{padding:0 0 10px;font-size:16px}.eina{font-size:17px}.eina .quan{font-size:14px}
 }
 @view-transition{navigation:auto}
