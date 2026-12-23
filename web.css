@@ -67,10 +67,11 @@ img{display:block;max-width:100%}h1,h2,h3{font-size:inherit;font-weight:500;colo
 .idioma[data-pos="2"] .pastilla{transform:translateX(calc(var(--w)*2))}.idioma[data-pos="1"] .pastilla,[data-tema=fosc] .tema .pastilla{transform:translateX(var(--w))}
 .idioma .pastilla{view-transition-name:idioma}
 .nom{margin-top:20px;font-size:18px;line-height:1.3;letter-spacing:-.02em}.nom p{color:var(--suau)}
-.accions{display:flex;align-items:center;gap:12px;margin-top:20px}
+.accions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:20px}
 .boto{position:relative;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:8px;background:var(--boto);color:var(--boto-t);font-size:13px;font-weight:500;line-height:1;white-space:nowrap;overflow:hidden}
 .boto::after{content:"";position:absolute;inset:0;background:var(--boto-t);opacity:0;transition:opacity .2s}
 .boto .i{width:13px;height:13px}
+.truca{flex:none;height:34px;gap:7px;padding:0 14px 0 12px;border-radius:10px;font-size:15px}.truca svg{width:14px;height:14px;fill:currentColor;stroke-width:1.5}@media(max-width:360px){.accions{gap:8px}.truca{font-size:14px;gap:6px;padding:0 12px 0 10px}}
 .xarxes{display:flex;gap:2px}.xarxes a{position:relative;display:grid;place-items:center;width:28px;height:28px;border-radius:99px;color:var(--suau);transition:color .2s}
 .xarxes a::before{content:"";position:absolute;inset:0;border-radius:99px;background:var(--text);opacity:0;transition:opacity .2s}
 .xarxes .ple{width:14px;height:14px}
