@@ -299,7 +299,7 @@
       d.querySelector("[data-dia]").textContent = new Intl.DateTimeFormat(H.lang, { ...zona, weekday: "short", day: "numeric", month: "short" }).format(ara)
       let q = ""; if (!dins && !(avui && x < H.de)) { let n = 1; while (n < 15 && !obert(new Date(+ara + n * DIA))) n++; q = (n === 1 ? H.dema : (H.dia || "") + new Intl.DateTimeFormat(H.lang, { ...zona, weekday: "long" }).format(new Date(+ara + n * DIA))) + " " }
       d.querySelector("[data-estat]").textContent = dins ? H.on.replace("{h}", hora(H.a)) : H.off.replace("{q}", q).replace("{h}", hora(H.de))
-      d.classList.toggle("tancat", !dins); d.classList.toggle("festa", !avui)
+      d.classList.toggle("tancat", !dins); $("[data-punt]").forEach((x) => (x.hidden = !dins)); d.classList.toggle("festa", !avui)
     }
     pinta(); setInterval(pinta, 1000)
     const b = d.querySelector("button"), obre = (o) => { d.classList.toggle("obert", o); b.setAttribute("aria-expanded", o) }
