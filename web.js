@@ -95,6 +95,27 @@
     blocs.forEach((el) => (el.matches(".peu") ? miraPeu : mira).observe(el))
   }
 
+  // Files: s'obre la que mires i es tanca l'anterior. Sempre en queda una d'oberta
+  $("[data-files]").forEach((ul) => {
+    const L = [...ul.children], obre = (l) => L.forEach((x) => { x.classList.toggle("obert", x === l); x.querySelector("button").setAttribute("aria-expanded", x === l) })
+    L.forEach((l) => { l.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && obre(l)); l.querySelector("button").addEventListener("click", () => obre(l)) })
+  })
+  // Currículum: cada barra de la línia de temps ensenya la seva feina
+  $("[data-temps]").forEach((d) => {
+    const B = $("[role=tab]", d), P = B.map((b) => document.getElementById(b.getAttribute("aria-controls")))
+    const tria = (n, f) => { B.forEach((b, i) => { b.setAttribute("aria-selected", i === n); b.tabIndex = i === n ? 0 : -1; P[i].classList.toggle("surt", i === n) }); if (f) B[n].focus() }
+    B.forEach((b, i) => { b.addEventListener("click", () => tria(i)); b.addEventListener("keydown", (e) => { const s = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (s) { e.preventDefault(); tria((i + s + B.length) % B.length, true) } }) })
+  })
+  // Habilitats: en triar-ne una surten els projectes on s'ha fet servir
+  $("[data-hab]").forEach((d) => {
+    const H = $(".hab", d)
+    H.forEach((h) => h.addEventListener("click", () => {
+      const o = h.getAttribute("aria-expanded") !== "true", g = h.closest(".grup")
+      H.forEach((x) => x.setAttribute("aria-expanded", x === h && o)); $(".grup", d).forEach((x) => x.classList.toggle("obert", x === g && o))
+      if (o) $("[data-de]", g).forEach((p) => (p.hidden = p.dataset.de !== h.dataset.on))
+    }))
+  })
+
   // Presentació: s'encén paraula a paraula en baixar
   const intro = document.querySelector("[data-intro]")
   if (intro) {
