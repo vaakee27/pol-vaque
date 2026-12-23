@@ -97,7 +97,17 @@
 
   // Files: s'obre la que mires i es tanca l'anterior. Sempre en queda una d'oberta
   $("[data-files]").forEach((ul) => {
-    const L = [...ul.children], obre = (l) => L.forEach((x) => { x.classList.toggle("obert", x === l); x.querySelector("button").setAttribute("aria-expanded", x === l) })
+    const L = [...ul.children], D = L.map((l) => l.querySelector(".desc")), pes = L.map((l) => +l.classList.contains("obert")); let abans = 0
+    // Totes les files es mouen al mateix ritme i els pesos sempre sumen 1: el que creix una és el que s'encongeix l'altra, també si es canvia de fila a mig moviment
+    const pas = (t) => {
+      const k = calma.matches ? 1 : 1 - Math.exp(-Math.min(t - abans, 50) / 85); abans = t; let queda = false
+      L.forEach((l, i) => { const d = l.classList.contains("obert") - pes[i]; pes[i] = Math.abs(d) < .002 ? pes[i] + d : (queda ||= k < 1, pes[i] + d * k); D[i].style.gridTemplateRows = pes[i] + "fr" })
+      abans = queda ? (requestAnimationFrame(pas), t) : 0
+    }
+    const obre = (l) => { if (l.classList.contains("obert")) return; L.forEach((x) => { x.classList.toggle("obert", x === l); x.querySelector("button").setAttribute("aria-expanded", x === l) }); if (!abans) { abans = performance.now(); requestAnimationFrame(pas) } }
+    // Amb ratolí la llista té sempre la mateixa alçada i el que hi ha a sota no es mou mai (si un text té una línia més, ocupa l'espai de sota)
+    const mida = () => { ul.style.height = ""; if (!matchMedia("(hover:hover)").matches) return; const h = L.map((l) => l.querySelector("p").offsetHeight), m = Math.max(...h); ul.style.height = L.reduce((s, l) => s + l.querySelector("h3").offsetHeight, 0) + m - Math.min(m - Math.min(...h), 30) + "px" }
+    ul.classList.add("viu"); mida(); addEventListener("resize", mida); document.fonts?.ready.then(mida)
     L.forEach((l) => { l.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && obre(l)); l.querySelector("button").addEventListener("click", () => obre(l)) })
   })
 

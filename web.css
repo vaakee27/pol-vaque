@@ -177,11 +177,11 @@ img{display:block;max-width:100%}h1,h2,h3{font-size:inherit;font-weight:500;colo
 .tall{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 /* Files d'experiència, formació i què faig: títol gran i el text a sota de la que mires. Sense icones */
-.files{margin-top:12px;margin-bottom:-9px}.fila button{display:flex;align-items:center;gap:14px;width:100%;padding:9px 0;text-align:left}
+.files{margin-top:12px;margin-bottom:-9px;overflow-anchor:none}.fila button{display:flex;align-items:center;gap:14px;width:100%;padding:9px 0;text-align:left}
 .ti{font-size:23px;line-height:1.3;letter-spacing:-.045em;font-weight:600;color:var(--text)}.fila .ti{flex:1;min-width:0}.quan{color:var(--suau);white-space:nowrap;font-weight:400}.fila .quan{font-size:16px}
 /* Icones reals de les eines, amb una ombra suau per sota */
 .tessela{display:block;flex:none;width:36px;height:36px;filter:drop-shadow(0 1px 2px rgb(0 0 0/.07));transition:scale .4s var(--molla)}[data-tema=fosc] .tessela{filter:drop-shadow(0 0 1px rgb(255 255 255/.28))}
-.desc{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .5s var(--molla),visibility 0s .5s}.desc>div{overflow:hidden;min-height:0}.obert>.desc{grid-template-rows:1fr;visibility:visible;transition-delay:0s}
+.desc{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .5s var(--molla),visibility 0s .5s}.desc>div{overflow:hidden;min-height:0}.obert>.desc{grid-template-rows:1fr;visibility:visible;transition-delay:0s}.viu .desc{transition-property:visibility}
 .fila p{text-wrap:pretty;padding:0 0 12px;font-size:18px;line-height:1.5;letter-spacing:-.03em;opacity:0;filter:blur(4px);transition:opacity .3s,filter .3s}.fila.obert p{opacity:1;filter:none;transition-delay:.06s}
 .eina{display:flex;align-items:center;gap:14px;color:var(--text)}
 .eines{margin-top:12px;display:grid;grid-template:repeat(6,auto)/1fr 1fr;grid-auto-flow:column;column-gap:44px}.eina{position:relative;padding:8px 14px;margin-inline:-14px;border-radius:12px;font-size:19px;line-height:1.4;letter-spacing:-.035em;font-weight:600;transition:background-color .25s}.eina .quan{margin-left:auto;font-size:16px}
