@@ -103,24 +103,52 @@
 
   // Presentació: s'encén paraula a paraula en baixar
   const intro = document.querySelector("[data-intro]")
+  // Programació: les lletres es barregen com codi i es tornen a escriure
+  const barreja = (el) => {
+    if (calma.matches || el.dataset.r) return
+    const t = el.querySelector(".t"), bo = t.textContent, LL = "abcdefghijklmnopqrstuvwxyz01<>/{}"; let i = 0, n = 0; el.dataset.r = 1
+    const pas = () => { if (i >= bo.length) { clearInterval(n); t.textContent = bo; delete el.dataset.r; return } t.textContent = [...bo].map((c, k) => (k < i ? c : LL[Math.random() * LL.length | 0])).join(""); i += .5 }
+    pas(); n = setInterval(pas, 34)
+  }
   if (intro) {
     const trossos = $(".m,.dis,.gin", intro), primers = $(".m,.dis,.gin", intro.firstElementChild).length
     if (quiet || calma.matches) { intro.classList.add("tot"); trossos.forEach((el) => el.classList.add("ences")) }
     else {
-      // els dibuixos no ocupen lloc fins que surten: es reserva l'alçada final perquè la resta de la pàgina no es mogui
-      const reserva = () => { intro.style.minHeight = ""; const nous = trossos.filter((el) => !el.classList.contains("ences")); nous.forEach((el) => el.classList.add("ences")); intro.classList.add("mesura", "tot"); const h = intro.offsetHeight; intro.classList.remove("tot"); nous.forEach((el) => el.classList.remove("ences")); void intro.offsetHeight; intro.classList.remove("mesura"); intro.style.minHeight = h + "px" }
+      // els dibuixos no ocupen lloc fins que surten: es mira com quedarà tot acabat, es reserva l'alçada i es fixen els salts de línia, i així res no es mou de lloc
+      const amples = new Set()
+      const reserva = () => {
+        amples.forEach((a) => a.cancel()); intro.style.minHeight = ""; $("br.fix", intro).forEach((x) => x.remove()); const nous = trossos.filter((el) => !el.classList.contains("ences")); nous.forEach((el) => el.classList.add("ences")); intro.classList.add("mesura", "tot")
+        const h = intro.offsetHeight, salts = []; alt = parseFloat(getComputedStyle(intro).lineHeight); for (const p of intro.children) { const dalt = p.getBoundingClientRect().top; let x = 0; for (const el of $(".junt,.gin,.m", p)) { if (el.matches(".junt .m")) continue; const r = el.getBoundingClientRect(), l = Math.floor((r.top + r.height / 2 - dalt) / alt); if (l > x) salts.push(el); x = l } }
+        salts.forEach((el) => { if (el.previousElementSibling?.tagName !== "BR") el.before(Object.assign(document.createElement("br"), { className: "fix" })) })
+        intro.classList.remove("tot"); nous.forEach((el) => el.classList.remove("ences")); void intro.offsetHeight; intro.classList.remove("mesura"); intro.style.minHeight = h + "px"
+      }
       reserva(); document.fonts?.ready.then(reserva); let w = innerWidth; addEventListener("resize", () => { if (w !== innerWidth) { w = innerWidth; reserva() } })
       let fets = 0, meta = 0, raf = 0, espera = 0
       const encen = (el) => el.classList.add("viu", "ences")
+      // La paraula s'encén normal i, quan li toca, es transforma: d'una en una, i només quan el text ja va una mica més enllà
+      const cua = []; let torn = 0, rellotge = 0
+      const transforma = (el) => {
+        const parts = el.matches(".d-codi") ? [el.querySelector(".t")] : $(".canvi", el), ample = (x) => parseFloat(getComputedStyle(x).width), a = parts.map(ample)
+        parts.forEach((x, i) => x.style.setProperty("--d", i * 180 + "ms")); encen(el)
+        parts.map(ample).forEach((z, i) => { const m = parts[i].animate([{ width: a[i] + "px" }, { width: z + "px" }], { duration: 480, delay: i * 180, easing: "cubic-bezier(.23,1,.32,1)", fill: "backwards" }); amples.add(m); m.onfinish = m.oncancel = () => amples.delete(m) })
+        if (el.matches(".d-codi")) barreja(el)
+      }
+      const seguent = () => {
+        rellotge = 0; if (!cua.length) return
+        const falta = torn - performance.now(); if (falta > 0) { rellotge = setTimeout(seguent, falta); return }
+        if (cua[0][1] + 4 > meta && meta < trossos.length) return
+        const [el] = cua.shift(); transforma(el); torn = performance.now() + (el.matches(".gin") ? 420 : 620); seguent()
+      }
       const pas = (t) => {
-        if (t - espera > 26) { espera = t; const n = Math.max(1, Math.ceil((meta - fets) * .06)); for (let i = 0; i < n && fets < meta; i++) encen(trossos[fets++]) }
-        raf = fets < meta ? requestAnimationFrame(pas) : 0
+        if (t - espera > 26) { espera = t; const n = Math.max(1, Math.ceil((meta - fets) * .06)); for (let i = 0; i < n && fets < meta; i++) { const el = trossos[fets++]; if (el.matches(".m")) encen(el); else { el.classList.add("llum"); cua.push([el, fets]); torn = Math.max(torn, performance.now() + 320) } } }
+        raf = fets < meta ? requestAnimationFrame(pas) : 0; if (!rellotge) seguent()
       }
       const mira = () => {
         const fi = Math.max(400, intro.getBoundingClientRect().bottom + scrollY - innerHeight * .62)
         const p = Math.min(1, scrollY / fi)
         meta = Math.max(meta, primers + Math.round(p * (trossos.length - primers)))
         if (!raf && fets < meta) raf = requestAnimationFrame(pas)
+        if (!rellotge) seguent()
         if (p === 1) removeEventListener("scroll", mira)
       }
       setTimeout(() => { mira(); addEventListener("scroll", mira, { passive: true }) }, 650)
@@ -152,13 +180,7 @@
       }
       pas(); n = setInterval(pas, 34)
     }))
-    // Programació: les lletres es barregen com codi i es tornen a escriure
-    $(".d-codi", intro).forEach((el) => el.addEventListener("pointerenter", () => {
-      if (calma.matches || el.dataset.r || !el.classList.contains("ences")) return
-      const t = el.querySelector(".t"), bo = t.textContent, LL = "abcdefghijklmnopqrstuvwxyz01<>/{}"; let i = 0, n = 0; el.dataset.r = 1
-      const pas = () => { if (i >= bo.length) { clearInterval(n); t.textContent = bo; delete el.dataset.r; return } t.textContent = [...bo].map((c, k) => (k < i ? c : LL[Math.random() * LL.length | 0])).join(""); i += .5 }
-      pas(); n = setInterval(pas, 34)
-    }))
+    $(".d-codi", intro).forEach((el) => el.addEventListener("pointerenter", () => el.classList.contains("ences") && barreja(el)))
     if ("IntersectionObserver" in window) new IntersectionObserver(([x]) => intro.classList.toggle("lluny", !x.isIntersecting)).observe(intro)
   }
 
