@@ -235,7 +235,7 @@ body:has(.projecte){padding-top:52px}@media(max-width:1200px){body:has(.projecte
   .tanca{top:12px;right:12px}.portada{padding-inline:8px}.portada .marc{border-radius:18px}.portada .fin{border-radius:7px}.mes{margin-top:72px}.mes ul{gap:28px}
   .cos{margin-top:28px}.cap-p{display:flex;flex-direction:column;align-items:flex-start;gap:8px}.cap-p h1{font-size:26px}.cap-p p{font-size:17px}.cap-p .boto{order:3;margin-top:6px}.cos section p,.punts{font-size:16px}.cos h2{font-size:18px}.dades{gap:14px 40px}.dades dd{font-size:16px}.emprades li{font-size:16px}
   .parlem{flex-wrap:wrap}.parlem .truca{width:100%;justify-content:center}
-  .eines{display:block}.peu{font-size:14px;gap:14px}.ti{font-size:19px}.fila .quan{font-size:13px}.tessela{width:32px;height:32px}.fila p{padding:0 0 10px;font-size:16px}.eina{font-size:17px}.eina .quan{font-size:14px}
+  .eines{display:block}.peu{font-size:14px;gap:8px 12px;flex-wrap:wrap}.peu>*,.peu time{white-space:nowrap}.ti{font-size:19px}.fila .quan{font-size:13px}.tessela{width:32px;height:32px}.fila p{padding:0 0 10px;font-size:16px}.eina{font-size:17px}.eina .quan{font-size:14px}
 }
 @view-transition{navigation:auto}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
